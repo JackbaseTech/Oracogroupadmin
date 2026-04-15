@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | ORA-CO Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <header class="admin-mobile-header" aria-label="Admin navigation">
+    <button type="button" class="admin-hamburger" id="admin-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="admin-mobile-title">ORA-CO Admin</span>
+  </header>
+  <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop" aria-hidden="true"></div>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <h2>ORA-CO Admin</h2>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="create-post.html">Create Post</a>
+        <a href="contact-submissions.html">Contact submissions</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="../index.html" target="_blank">View Site</a>
+        <a href="#" id="logout-link">Logout</a>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Gallery</h1>
+        <a href="../gallery.html" target="_blank" class="btn btn-primary">View Gallery</a>
+      </div>
+
+      <div class="admin-card">
+        <h2 style="margin-bottom:1rem;">Add to gallery</h2>
+        <form id="gallery-upload-form" class="admin-form">
+          <div class="form-row">
+            <label for="gallery-type">Type</label>
+            <select id="gallery-type" required>
+              <option value="image">Image</option>
+              <option value="video">Video</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="gallery-title">Title (optional)</label>
+            <input type="text" id="gallery-title" placeholder="e.g. Office building, Bamenda">
+          </div>
+          <div class="form-row">
+            <label for="gallery-file">File</label>
+            <input type="file" id="gallery-file" accept="image/*" required>
+          </div>
+          <div id="gallery-upload-preview" class="gallery-upload-preview" hidden></div>
+          <p id="gallery-upload-error" class="form-error" hidden></p>
+          <button type="submit" id="gallery-upload-btn" class="btn btn-primary">Upload</button>
+        </form>
+      </div>
+
+      <div class="admin-card">
+        <h2 style="margin-bottom:1rem;">Gallery items</h2>
+        <div id="gallery-items-loading">Loading...</div>
+        <div id="gallery-items-empty" class="contact-submissions-empty" hidden>
+          <p>No items yet. Upload images or videos above.</p>
+        </div>
+        <div id="gallery-items-grid" class="gallery-admin-grid" hidden></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="admin-gallery-lightbox" class="admin-gallery-lightbox" hidden aria-modal="true" role="dialog" aria-label="View media">
+    <div class="admin-gallery-lightbox-backdrop"></div>
+    <button type="button" class="admin-gallery-lightbox-prev" aria-label="Previous">&lsaquo;</button>
+    <div class="admin-gallery-lightbox-content">
+      <button type="button" class="admin-gallery-lightbox-close" aria-label="Close">&times;</button>
+      <div class="admin-gallery-lightbox-media"></div>
+      <p class="admin-gallery-lightbox-caption"></p>
+    </div>
+    <button type="button" class="admin-gallery-lightbox-next" aria-label="Next">&rsaquo;</button>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/admin-auth.js"></script>
+  <script src="../js/admin-nav.js"></script>
+  <script src="../js/admin-gallery.js"></script>
+</body>
+</html>

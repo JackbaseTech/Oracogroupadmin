@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact submissions | ORA-CO Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <header class="admin-mobile-header" aria-label="Admin navigation">
+    <button type="button" class="admin-hamburger" id="admin-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="admin-mobile-title">ORA-CO Admin</span>
+  </header>
+  <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop" aria-hidden="true"></div>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <h2>ORA-CO Admin</h2>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="create-post.html">Create Post</a>
+        <a href="contact-submissions.html" class="active">Contact submissions</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="../index.html" target="_blank">View Site</a>
+        <a href="#" id="logout-link">Logout</a>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Contact submissions</h1>
+        <button type="button" id="download-csv" class="btn btn-primary">Download CSV</button>
+      </div>
+      <div class="admin-card">
+        <div id="messages-loading">Loading...</div>
+        <div id="messages-empty" class="contact-submissions-empty" hidden>
+          <p>No contact submissions yet.</p>
+        </div>
+        <div id="messages-list" class="post-list contact-submissions-list" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="messages-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="message-detail-modal" class="contact-modal" hidden aria-modal="true" role="dialog" aria-labelledby="message-detail-title" style="display: none;">
+        <div class="contact-modal-backdrop"></div>
+        <div class="contact-modal-content">
+          <div class="contact-modal-header">
+            <h2 id="message-detail-title">Message</h2>
+            <button type="button" class="contact-modal-close" id="message-detail-close" aria-label="Close">&times;</button>
+          </div>
+          <div id="message-detail-body" class="contact-modal-body"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/admin-auth.js"></script>
+  <script src="../js/admin-nav.js"></script>
+  <script src="../js/admin-contact.js"></script>
+</body>
+</html>

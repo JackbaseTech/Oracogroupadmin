@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Post | ORA-CO Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <header class="admin-mobile-header" aria-label="Admin navigation">
+    <button type="button" class="admin-hamburger" id="admin-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="admin-mobile-title">ORA-CO Admin</span>
+  </header>
+  <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop" aria-hidden="true"></div>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <h2>ORA-CO Admin</h2>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="create-post.html" class="active">Create Post</a>
+        <a href="contact-submissions.html">Contact submissions</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="../index.html" target="_blank">View Site</a>
+        <a href="#" id="logout-link">Logout</a>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Create new post</h1>
+      </div>
+      <div class="admin-card">
+        <form id="create-post-form" class="admin-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="title">Title *</label>
+              <input type="text" id="title" name="title" required placeholder="Post title">
+            </div>
+            <div class="form-group">
+              <label for="slug">Slug</label>
+              <input type="text" id="slug" name="slug" placeholder="url-friendly-slug">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="category">Category *</label>
+            <select id="category" name="category" required>
+              <option value="">Select</option>
+              <option value="Construction">Construction</option>
+              <option value="Design">Design</option>
+              <option value="Costs">Costs</option>
+              <option value="Safety">Safety</option>
+              <option value="Trends">Trends</option>
+              <option value="Tips">Tips</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="featured-image">Featured image</label>
+            <input type="file" id="featured-image" name="featuredImage" accept="image/*">
+          </div>
+          <div class="form-group">
+            <label for="excerpt">Excerpt *</label>
+            <textarea id="excerpt" name="excerpt" rows="2" required placeholder="Short summary"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="content">Content *</label>
+            <textarea id="content" name="content" rows="14" required placeholder="Full post content"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="meta-title">Meta title</label>
+              <input type="text" id="meta-title" name="metaTitle" placeholder="SEO title">
+            </div>
+            <div class="form-group">
+              <label for="meta-description">Meta description</label>
+              <textarea id="meta-description" name="metaDescription" rows="2" placeholder="SEO description"></textarea>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="tags">Tags (comma-separated)</label>
+            <input type="text" id="tags" name="tags" placeholder="construction, cameroon">
+          </div>
+          <p id="create-error" class="form-error" hidden></p>
+          <button type="submit" class="btn btn-primary" id="publish-btn">Publish</button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/admin-auth.js"></script>
+  <script src="../js/admin-nav.js"></script>
+  <script src="../js/blog-utils.js"></script>
+  <script src="../js/create-post.js"></script>
+</body>
+</html>
